@@ -1,0 +1,7 @@
+[config]
+# Material You palette generated from the current wallpaper.
+# The scheme and mode can also be overridden by the Quickshell settings UI.
+
+[templates.quickshell]
+input_path = "~/.config/matugen/templates/quickshell.json"
+output_path = "~/.config/quickshell/matugen-colors.json"

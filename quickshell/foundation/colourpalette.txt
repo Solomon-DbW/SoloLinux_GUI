@@ -1,0 +1,33 @@
+    // Theme colors
+
+    // Bleu colour palette
+
+
+    property color blueA: "#edf6fd"
+    property color blueB: "#a7d3f7"
+    property color blueC: "#58aff0"
+    property color blueD: "#358dca"
+    property color blueE: "#256897"
+    property color blueF: "#154363"
+    property color blueG: "#072134"
+
+    // Brawn colour palette
+
+    property color brownA: "#fef9f7"
+    property color brownB: "#f7c8ab"
+    property color brownC: "#f29150"
+    property color brownD: "#c87134"
+    property color brownE: "#975425"
+    property color brownF: "#635615"
+    property color brownG: "#371b07"
+
+    // Grae colour palette
+    property color greyA: "#edeff0"
+    property color greyB: "#c2c9cc"
+    property color greyC: "#9ba3a8"
+    property color greyD: "#7b8285"
+    property color greyE: "#595f61"
+    property color greyF: "#383b3d"
+    property color greyG: "#191b1c"
+
+ 

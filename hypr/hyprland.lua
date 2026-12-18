@@ -10,7 +10,7 @@ hl.config({
         col = { active_border = "rgba(256897ff)", inactive_border = "rgba(595959aa)" },
         resize_on_border = false, allow_tearing = false, layout = "dwindle",
     },
-    decoration = { rounding = 0, active_opacity = 1.0, inactive_opacity = 0.8 },
+    decoration = { rounding = 0, active_opacity = 0.9, inactive_opacity = 0.8 },
     animations = { enabled = true },
     dwindle = { preserve_split = true },
     master = { new_status = "master" },
@@ -41,13 +41,16 @@ hl.window_rule({ name = "tile-kitty", match = { class = "^(kitty)$" }, float = f
 hl.window_rule({ name = "suppress-maximize-events", match = { class = ".*" }, suppress_event = "maximize" })
 -- Startup runs once per compositor session. The wallpaper script starts hyprpaper itself.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
+    -- hl.exec_cmd("waybar")
+    hl.exec_cmd("quickshell")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("command -v hyprshade >/dev/null 2>&1 && hyprshade on blue-light-filter")
     hl.exec_cmd("bash ~/.config/hypr/scripts/random_wallpaper.sh")
 end)
 
 -- Personal keybindings
+hl.bind("SUPER + o", hl.dsp.exec_cmd("qs ipc call overview toggle"))
+
 hl.bind("SUPER + T", hl.dsp.exec_cmd("~/.config/waybar/switch_theme.sh"))
 hl.bind("SUPER + c", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/change_wallpaper.sh"))
 hl.bind("SUPER + w", hl.dsp.exec_cmd("waypaper"))

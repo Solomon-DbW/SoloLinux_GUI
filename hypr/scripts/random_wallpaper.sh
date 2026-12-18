@@ -1,34 +1,23 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# Path to wallpaper directory
 WALLPAPER_DIR="$HOME/.config/hypr/wallpapers"
-
-# Time interval between changes (in seconds)
 INTERVAL=120
 
-# Kill any existing hyprpaper instances
-pkill hyprpaper 2>/dev/null
-
-# Start hyprpaper in the background
+pkill hyprpaper 2>/dev/null || true
 hyprpaper &
-
-# Give hyprpaper time to start
 sleep 1
 
-# Infinite loop to change wallpapers
 while true; do
-    RANDOM_WALLPAPER=$(find "$WALLPAPER_DIR" -type f | shuf -n 1)
+    RANDOM_WALLPAPER=$(find "$WALLPAPER_DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | shuf -n 1)
 
-    # Preload the random wallpaper
-    hyprctl hyprpaper preload "$RANDOM_WALLPAPER"
+    if [[ -n "$RANDOM_WALLPAPER" ]]; then
+        hyprctl hyprpaper preload "$RANDOM_WALLPAPER"
+        hyprctl hyprpaper wallpaper "eDP-1,$RANDOM_WALLPAPER"
+        printf '%s: Set wallpaper to %s\n' "$(date)" "$RANDOM_WALLPAPER" >> "$HOME/.config/hypr/wallpaper.log"
 
-    # Set it on your laptop display (change eDP-1 if needed)
-    hyprctl hyprpaper wallpaper "eDP-1,$RANDOM_WALLPAPER"
+        # Recolour Quickshell from this wallpaper
+        "$HOME/.config/hypr/scripts/matugen_apply.sh" "$RANDOM_WALLPAPER" || true
+    fi
 
-    # Log the change (optional)
-    echo "$(date): Set wallpaper to $RANDOM_WALLPAPER" >> ~/.config/hypr/wallpaper.log
-
-    # Wait before changing again
     sleep "$INTERVAL"
 done
-
