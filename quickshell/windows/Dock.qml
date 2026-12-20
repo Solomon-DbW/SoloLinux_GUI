@@ -55,14 +55,15 @@ PanelWindow {
                 model: [
                     { label: "Rofi · Super+R", glyph: "󰀻", command: "~/.config/rofi/launchers/type-2/launcher.sh" },
                     { label: "Terminal · Super+S", glyph: "󰆍", command: "kitty" },
-                    { label: "Emacs · Super+E", glyph: "󰘦", command: "emacs --init-directory ~/.config/emacs" },
+                    { label: "Emacs · Super+E", glyph: "ξ", command: "emacs --init-directory ~/.config/emacs" },
                     { label: "Brave · Super+B", glyph: "󰖟", command: "brave | firefox" },
                     { label: "Blender · Super+Shift+B", glyph: "󰂫", command: "blender" },
                     { label: "VS Code · Super+V", glyph: "󰨞", command: "code-insiders" },
                     { label: "Files · Super+F", glyph: "󰉋", command: "nautilus" },
-                    { label: "KiCad · Super+K", glyph: "󰛨", command: "kicad" },
+                    { label: "KiCad · Super+K", glyph: "Ki", command: "kicad" },
                     { label: "Digital · Super+D", glyph: "󰍹", command: "~/Downloads/Digital/Digital.sh" },
                     { label: "Waypaper · Super+W", glyph: "󰸉", command: "waypaper" },
+                    { label: "Bluetooth Manager", glyph: "", command: "blueman-manager"},
                     { label: "Spotify", glyph: "󰓇", command: "spotify" }
                 ]
                 delegate: Rectangle {
