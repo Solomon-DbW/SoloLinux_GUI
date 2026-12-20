@@ -12,7 +12,11 @@ hl.config({
     },
     decoration = { rounding = 0, active_opacity = 0.9, inactive_opacity = 0.8 },
     animations = { enabled = true },
-    dwindle = { preserve_split = true },
+    dwindle = {
+        preserve_split = false,
+        force_split = 0,
+        smart_split = false,
+    },
     master = { new_status = "master" },
     misc = { force_default_wallpaper = 0, disable_hyprland_logo = true, font_family = "Sans Serif" },
     input = {
@@ -59,7 +63,7 @@ hl.bind("SUPER + s", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + q", hl.dsp.window.close())
 hl.bind("SUPER + m", hl.dsp.exit())
 hl.bind("SUPER + e", hl.dsp.exec_cmd("emacs --init-directory ~/.config/emacs"))
-hl.bind("SUPER + b", hl.dsp.exec_cmd("firefox"))
+hl.bind("SUPER + b", hl.dsp.exec_cmd("brave"))
 hl.bind("SUPER + SHIFT + b", hl.dsp.exec_cmd("blender"))
 -- hl.bind("SUPER + v", hl.dsp.exec_cmd("code"))
 hl.bind("SUPER + v", hl.dsp.exec_cmd("sh -c 'if command -v code >/dev/null 2>&1; then exec code; elif command -v code-insiders >/dev/null 2>&1; then exec code-insiders; fi'"))
