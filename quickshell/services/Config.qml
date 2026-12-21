@@ -28,7 +28,7 @@ Singleton {
     })
 
     // Dock
-    property bool dockEnabled: true
+    property bool dockEnabled: false
     property bool dockAutoHide: false
     property real dockIconScale: 1.0
     property string dockAlignment: "Center"

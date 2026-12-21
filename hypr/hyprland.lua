@@ -15,7 +15,7 @@ hl.config({
     dwindle = {
         preserve_split = false,
         force_split = 0,
-        smart_split = false,
+        smart_split = true,
     },
     master = { new_status = "master" },
     misc = { force_default_wallpaper = 0, disable_hyprland_logo = true, font_family = "Sans Serif" },
