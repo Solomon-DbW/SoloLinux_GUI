@@ -172,6 +172,7 @@ Variants {
                 BatteryModule { id: batteryModule }
 
                 Separator {
+                    visible: batteryModule.visible
                     Layout.leftMargin: 0
                 }
 
