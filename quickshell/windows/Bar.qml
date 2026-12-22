@@ -165,6 +165,18 @@ Variants {
 
                 BarClock {}
 
+                Separator {
+                    visible: batteryModule.visible
+                }
+
+                BatteryModule { id: batteryModule }
+
+                Separator {
+                    Layout.leftMargin: 0
+                }
+
+                PowerModule {}
+
                 Item { Layout.preferredWidth: 8 }
             }
         }
